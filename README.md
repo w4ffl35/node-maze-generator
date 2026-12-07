@@ -69,7 +69,7 @@ Generated data structure
 
 ## Random
 
-`utils.js` contains a custom pseudo-random seed generator static class called `Random`. Seeed the Random class with
+`src/utils.js` contains a custom pseudo-random seed generator static class called `Random`. Seed the `Random` class with
 an integer before generating the maze in order to generate consistent data.
 
 ```
@@ -99,7 +99,7 @@ The shape of this data structure is as follows:
             ...
         ]
 
-`Generator` (`src/generator.js`) will iterate over each generator class and instantiate it.
+`Generator` (`src/generators/generator.js`) will iterate over each generator class and instantiate it.
 
 **Example**
 
@@ -113,20 +113,22 @@ The following example shows how to generate a maze with rooms using the provided
             generator: nmg.generators.maze,
             options: {
                 ...
-            },
+            }
+        },
+        {
             generator: nmg.generators.room,
             options: {
-            ...
+                ...
             }
         }
-    ]});
+    ]);
     new nmg.renderer(generator);
 
 #### Multi-floor maze
 
 Use the `floors` option to generate a multi-floor maze.
 
-Use the `src.generators.stairs` generator to connect the floors with stairs.
+Use the `nmg.generators.stairs` generator to connect the floors with stairs.
 
     Floor 0
     █████████████████████
@@ -186,13 +188,13 @@ Use the `src.generators.stairs` generator to connect the floors with stairs.
 Custom generators should match the following pattern.
 
     class SomeGenerator {
-        constructor (data: {}, options: {}) {
+        constructor(data = {}, options = {}) {
             // do something with the data object
             this.data.someProperty = 'someValue';
         }
     }
 
-See `src/room.js` and `src/maze.js` for complete examples along with a list of optional arguments that each class takes.
+See `src/generators/room.js` and `src/generators/maze.js` for complete examples along with a list of optional arguments that each class takes.
     
 ---
 
@@ -218,7 +220,7 @@ Command line maze generation and rendering
     
     npm run start
 
-![img_2.png](sample_maze_output.png)
+![Sample maze output](sample_maze_output.png)
 
 ---
 
